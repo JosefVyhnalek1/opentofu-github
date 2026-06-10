@@ -23,13 +23,31 @@ variable "github_token" {
 resource "github_repository" "test-repo-1" {
   name        = "test-repo-1"
   description = "Test repo 1"
-  visibility  = "private"
+  visibility  = "public"
   auto_init   = true
 }
 
 resource "github_repository" "test-repo-2" {
   name        = "test-repo-2"
   description = "Test repo 2"
-  visibility  = "private"
+  visibility  = "public"
   auto_init   = true
+}
+
+resource "github_repository_ruleset" "ruleset_one" {
+  name        = "Test Ruleset"
+  repository  = "test-repo-1"
+  target      = "branch"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["~DEFAULT_BRANCH"]
+      exclude = []
+    }
+  }
+
+  rules {
+    deletion = true
+  }
 }
