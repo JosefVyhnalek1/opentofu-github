@@ -1,0 +1,1 @@
+1) i creates configuration for two repositories a create then through tofu apply
